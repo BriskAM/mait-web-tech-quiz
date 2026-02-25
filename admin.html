@@ -23,80 +23,99 @@
     </header>
 
     <main class="container flex-grow-1 py-5">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="h3 fw-bold mb-0">Manage Questions</h2>
-            <button id="reset-default-btn" class="btn btn-danger rounded-0 fw-bold border-2">Reset to Defaults</button>
+        <!-- Login Section -->
+        <div id="login-section" class="card rounded-0 border-2 max-w-sm mx-auto p-4 text-center mt-5 flat-card"
+            style="max-width: 400px;">
+            <h2 class="h4 fw-bold mb-3">Admin Login</h2>
+            <p class="text-secondary small mb-4">Please enter the password to access the admin dashboard.</p>
+            <input type="password" id="admin-password" class="form-control rounded-0 border-2 mb-3 text-center"
+                placeholder="Password: admin123">
+            <button id="login-btn" class="btn btn-primary rounded-0 fw-bold border-2 w-100">LOGIN</button>
+            <p id="login-error" class="text-danger mt-3 d-none fw-bold small">Incorrect Password!</p>
         </div>
 
-        <div class="row g-4">
-            <!-- Form Section -->
-            <div class="col-lg-5">
-                <section class="card rounded-0 border-2 flat-card h-100">
-                    <div class="card-header bg-body-tertiary border-bottom border-2 p-3">
-                        <h3 id="form-title" class="h5 fw-bold mb-0">Add New Question</h3>
-                    </div>
-                    <div class="card-body p-4">
-                        <form id="question-form">
-                            <input type="hidden" id="edit-id">
-
-                            <div class="mb-3">
-                                <label for="question" class="form-label fw-bold">Question Text:</label>
-                                <textarea id="question" class="form-control rounded-0 border-2" rows="3" required
-                                    aria-required="true"></textarea>
-                            </div>
-
-                            <div class="row g-3 mb-3">
-                                <div class="col-sm-6">
-                                    <label for="option1" class="form-label fw-bold small">Option 1:</label>
-                                    <input type="text" id="option1" class="form-control rounded-0 border-2" required>
-                                </div>
-                                <div class="col-sm-6">
-                                    <label for="option2" class="form-label fw-bold small">Option 2:</label>
-                                    <input type="text" id="option2" class="form-control rounded-0 border-2" required>
-                                </div>
-                                <div class="col-sm-6">
-                                    <label for="option3" class="form-label fw-bold small">Option 3:</label>
-                                    <input type="text" id="option3" class="form-control rounded-0 border-2" required>
-                                </div>
-                                <div class="col-sm-6">
-                                    <label for="option4" class="form-label fw-bold small">Option 4:</label>
-                                    <input type="text" id="option4" class="form-control rounded-0 border-2" required>
-                                </div>
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="correctAnswer" class="form-label fw-bold">Correct Option Number
-                                    (1-4):</label>
-                                <input type="number" id="correctAnswer" class="form-control rounded-0 border-2" min="1"
-                                    max="4" required>
-                            </div>
-
-                            <div class="d-grid gap-2">
-                                <button type="submit" id="save-btn"
-                                    class="btn btn-primary rounded-0 fw-bold border-2">Save Question</button>
-                                <button type="button" id="cancel-btn"
-                                    class="btn btn-secondary rounded-0 fw-bold border-2 d-none">Cancel Edit</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
+        <!-- Dashboard Section -->
+        <div id="admin-dashboard" class="d-none">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 fw-bold mb-0">Manage Questions</h2>
+                <button id="reset-default-btn" class="btn btn-danger rounded-0 fw-bold border-2">Reset to
+                    Defaults</button>
             </div>
 
-            <!-- List Section -->
-            <div class="col-lg-7">
-                <section class="card rounded-0 border-2 flat-card h-100">
-                    <div
-                        class="card-header bg-body-tertiary border-bottom border-2 p-3 d-flex justify-content-between align-items-center">
-                        <h3 class="h5 fw-bold mb-0">Current Questions</h3>
-                        <span class="badge bg-primary rounded-0 py-2 px-3 fw-bold fs-6"><span
-                                id="q-count">0</span></span>
-                    </div>
-                    <div class="card-body p-0">
-                        <div id="questions-list" class="list-group list-group-flush">
-                            <!-- Questions injected via JS -->
+            <div class="row g-4">
+                <!-- Form Section -->
+                <div class="col-lg-5">
+                    <section class="card rounded-0 border-2 flat-card h-100">
+                        <div class="card-header bg-body-tertiary border-bottom border-2 p-3">
+                            <h3 id="form-title" class="h5 fw-bold mb-0">Add New Question</h3>
                         </div>
-                    </div>
-                </section>
+                        <div class="card-body p-4">
+                            <form id="question-form">
+                                <input type="hidden" id="edit-id">
+
+                                <div class="mb-3">
+                                    <label for="question" class="form-label fw-bold">Question Text:</label>
+                                    <textarea id="question" class="form-control rounded-0 border-2" rows="3" required
+                                        aria-required="true"></textarea>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-sm-6">
+                                        <label for="option1" class="form-label fw-bold small">Option 1:</label>
+                                        <input type="text" id="option1" class="form-control rounded-0 border-2"
+                                            required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="option2" class="form-label fw-bold small">Option 2:</label>
+                                        <input type="text" id="option2" class="form-control rounded-0 border-2"
+                                            required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="option3" class="form-label fw-bold small">Option 3:</label>
+                                        <input type="text" id="option3" class="form-control rounded-0 border-2"
+                                            required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="option4" class="form-label fw-bold small">Option 4:</label>
+                                        <input type="text" id="option4" class="form-control rounded-0 border-2"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="correctAnswer" class="form-label fw-bold">Correct Option Number
+                                        (1-4):</label>
+                                    <input type="number" id="correctAnswer" class="form-control rounded-0 border-2"
+                                        min="1" max="4" required>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button type="submit" id="save-btn"
+                                        class="btn btn-primary rounded-0 fw-bold border-2">Save Question</button>
+                                    <button type="button" id="cancel-btn"
+                                        class="btn btn-secondary rounded-0 fw-bold border-2 d-none">Cancel Edit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- List Section -->
+                <div class="col-lg-7">
+                    <section class="card rounded-0 border-2 flat-card h-100">
+                        <div
+                            class="card-header bg-body-tertiary border-bottom border-2 p-3 d-flex justify-content-between align-items-center">
+                            <h3 class="h5 fw-bold mb-0">Current Questions</h3>
+                            <span class="badge bg-primary rounded-0 py-2 px-3 fw-bold fs-6"><span
+                                    id="q-count">0</span></span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="questions-list" class="list-group list-group-flush">
+                                <!-- Questions injected via JS -->
+                            </div>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>
     </main>

@@ -127,12 +127,12 @@ function loadQuestion() {
 
     // Update Progress
     const progressPerc = (currentIndex / currentQuizQuestions.length) * 100;
-    progressBar.style.width = \`\${progressPerc}%\`;
+    progressBar.style.width = `${progressPerc}%`;
     progressBar.setAttribute("aria-valuenow", progressPerc);
-    
+
     // Clear old options
     optionsContainer.innerHTML = '';
-    
+
     // Render new options
     q.options.forEach((optText, i) => {
         const btn = document.createElement('button');
@@ -142,9 +142,9 @@ function loadQuestion() {
         btn.setAttribute('role', 'radio');
         btn.setAttribute('aria-checked', 'false');
         btn.tabIndex = 0; // Keyboard focus
-        
+
         btn.addEventListener('click', () => selectOption(i, btn));
-        
+
         // Accessibility Support (keyboard space/enter)
         btn.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -152,28 +152,28 @@ function loadQuestion() {
                 selectOption(i, btn);
             }
         });
-        
+
         optionsContainer.appendChild(btn);
     });
-    
+
     startTimer();
 }
 
 // Option Select
 function selectOption(index, btnElem) {
     if (isAnswerSubmitted) return; // Disallow changes after submit
-    
+
     selectedOptionIndex = index;
-    
+
     const allBtns = optionsContainer.querySelectorAll('.option-btn');
     allBtns.forEach(b => {
         b.classList.remove('selected');
         b.setAttribute('aria-checked', 'false');
     });
-    
+
     btnElem.classList.add('selected');
     btnElem.setAttribute('aria-checked', 'true');
-    
+
     submitBtn.disabled = false;
 }
 
@@ -182,11 +182,11 @@ function startTimer() {
     clearInterval(currentTimer);
     let timeLeft = timerMode;
     timeLeftSpan.textContent = timeLeft;
-    
+
     currentTimer = setInterval(() => {
         timeLeft--;
         timeLeftSpan.textContent = timeLeft;
-        
+
         if (timeLeft <= 0) {
             clearInterval(currentTimer);
             handleTimeUp();
@@ -197,14 +197,14 @@ function startTimer() {
 // Handle Time Up
 function handleTimeUp() {
     if (isAnswerSubmitted) return;
-    
+
     isAnswerSubmitted = true;
     submitBtn.disabled = false; // allow to proceed to next
-    
+
     // Reveal correct answer
     const q = currentQuizQuestions[currentIndex];
     const correctIdx = q.answer - 1;
-    
+
     const allBtns = optionsContainer.querySelectorAll('.option-btn');
     allBtns.forEach((btn, i) => {
         btn.disabled = true; // freeze clicks
@@ -213,7 +213,7 @@ function handleTimeUp() {
             btn.classList.add('correct');
         }
     });
-    
+
     showFeedback(false, "Time's up! The correct answer was highlighted.");
     prepareNextStep();
 }
@@ -224,33 +224,33 @@ function handleAnswerSubmit() {
         nextQuestion();
         return;
     }
-    
+
     clearInterval(currentTimer);
     isAnswerSubmitted = true;
-    
+
     const q = currentQuizQuestions[currentIndex];
     const correctIdx = q.answer - 1;
     const isCorrect = (selectedOptionIndex === correctIdx);
-    
+
     const allBtns = optionsContainer.querySelectorAll('.option-btn');
     allBtns.forEach((btn, i) => {
         btn.disabled = true;
         btn.classList.remove('btn-outline-secondary');
-        
+
         if (i === correctIdx) {
             btn.classList.add('correct');
         } else if (i === selectedOptionIndex) {
             btn.classList.add('wrong');
         }
     });
-    
+
     if (isCorrect) {
         score++;
         showFeedback(true, "Correct! Well done.");
     } else {
         showFeedback(false, "Incorrect! The right answer was " + q.options[correctIdx] + ".");
     }
-    
+
     prepareNextStep();
 }
 
@@ -259,8 +259,8 @@ function showFeedback(isCorrect, text) {
     feedbackText.textContent = text;
     // Remove d-none to display, assign proper colors
     feedbackSection.classList.remove('d-none');
-    
-    if(isCorrect) {
+
+    if (isCorrect) {
         feedbackSection.classList.remove('feedback-wrong');
         feedbackSection.classList.add('feedback-correct');
     } else {
@@ -297,12 +297,12 @@ function nextQuestion() {
 function endQuiz() {
     quizScreen.classList.remove('active-screen');
     quizScreen.classList.add('d-none');
-    
+
     resultScreen.classList.remove('d-none');
     resultScreen.classList.add('active-screen');
-    
+
     finalScoreSpan.textContent = score;
-    
+
     const perc = (score / currentQuizQuestions.length) * 100;
     if (perc === 100) {
         resultMessage.textContent = "Perfect! You're a true MAIT expert.";
@@ -327,18 +327,18 @@ function shareResult() {
     const card = document.querySelector('.score-card');
     shareBtn.textContent = "Processing...";
     shareBtn.disabled = true;
-    
+
     if (typeof html2canvas === 'function') {
         html2canvas(card, {
             backgroundColor: '#212529', // forcing dark background so output resolves cleanly
         }).then(canvas => {
             const imgData = canvas.toDataURL("image/png");
-            
+
             const link = document.createElement('a');
             link.download = 'MAIT_Quiz_Result.png';
             link.href = imgData;
             link.click();
-            
+
             shareBtn.textContent = "DOWNLOADED!";
             setTimeout(() => {
                 shareBtn.textContent = "DOWNLOAD SCREENSHOT";

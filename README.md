@@ -3,7 +3,7 @@
 An interactive web-based quiz application that assesses user knowledge regarding Maharaja Agrasen Institute of Technology's history and courses. Built using HTML5, CSS3, and Vanilla JavaScript.
 
 ## Features
-- **Admin Dashboard:** Add, edit, or delete questions. Changes persist using `localStorage`. Restore to 10 default MAIT questions with one click.
+- **Admin Dashboard (Password Protected):** Access requires the password `admin123`. Add, edit, or delete questions. Changes persist using `localStorage`. Restore to 10 default MAIT questions with one click.
 - **Interactive Quiz Flow:** Contains a Start Screen, active Quiz logic, and a Results display.
 - **Randomization:** Uses Fisher-Yates array shuffling to randomize questions upon every quiz start.
 - **Timer & Progress Bar:** 15 seconds provided per problem, with a dynamic progress bar tracking completion.

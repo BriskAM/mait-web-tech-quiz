@@ -16,6 +16,12 @@ const defaultQuestions = [
 let questions = [];
 
 // DOM Elements
+const loginSection = document.getElementById('login-section');
+const adminDashboard = document.getElementById('admin-dashboard');
+const adminPassword = document.getElementById('admin-password');
+const loginBtn = document.getElementById('login-btn');
+const loginError = document.getElementById('login-error');
+
 const formTitle = document.getElementById('form-title');
 const questionForm = document.getElementById('question-form');
 const editIdInput = document.getElementById('edit-id');
@@ -33,13 +39,30 @@ const submitBtn = document.getElementById('save-btn');
 
 // Initialize
 function init() {
-    loadQuestions();
-    renderQuestions();
+    // Login Listeners
+    loginBtn.addEventListener('click', handleLogin);
+    adminPassword.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleLogin();
+    });
 
-    // Event Listeners
+    // Dashboard Event Listeners
     questionForm.addEventListener('submit', handleFormSubmit);
     resetDefaultBtn.addEventListener('click', resetToDefault);
     cancelBtn.addEventListener('click', resetForm);
+}
+
+// Handle Login
+function handleLogin() {
+    const pass = adminPassword.value;
+    // Hardcoded password for assignment purposes
+    if (pass === "admin123") {
+        loginSection.classList.add('d-none');
+        adminDashboard.classList.remove('d-none');
+        loadQuestions();
+        renderQuestions();
+    } else {
+        loginError.classList.remove('d-none');
+    }
 }
 
 // Load from Local Storage
