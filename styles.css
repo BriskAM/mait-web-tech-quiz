@@ -1,393 +1,124 @@
-/* Root Variables for Theming */
+/* CSS Reset and Animation overrides for Bootstrap 5 */
+
 :root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --secondary-color: #f3f4f6;
-    --text-main: #1f2937;
-    --text-light: #6b7280;
-    --bg-main: #f9fafb;
-    --bg-card: #ffffff;
-    --correct-color: #10b981;
-    --wrong-color: #ef4444;
-    --border-color: #e5e7eb;
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-    --radius-md: 0.5rem;
-    --radius-lg: 1rem;
-    --transition-fast: 0.2s ease-in-out;
-    --transition-norm: 0.3s ease-in-out;
+    --bs-border-color: #495057;
+    /* Slightly lighter border for dark mode flat design */
 }
 
-/* Reset and Box Sizing */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
+/* Base custom font and removing ALL box-shadows for pure flat design */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
 }
 
-/* Typography & Links */
-h1, h2, h3 {
-    color: var(--text-main);
-    margin-bottom: 0.5rem;
+* {
+    box-shadow: none !important;
 }
 
-a {
-    color: var(--bg-card);
-    text-decoration: none;
-    font-weight: 600;
-    transition: color var(--transition-fast);
+/* Custom CSS to enforce sharp corners & flat borders globally */
+.border-2 {
+    border-width: 2px !important;
 }
 
-a:hover {
-    color: #cbd5e1;
+.flat-card {
+    background-color: var(--bs-body-bg);
 }
 
-/* Header */
-header {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: var(--shadow-md);
+.flat-header {
+    border-bottom: 4px solid #0d6efd !important;
 }
 
-header h1 {
-    color: white;
-    margin: 0;
-    font-size: 1.5rem;
+.max-w-md {
+    max-width: 500px;
 }
 
-/* Main Container */
-main {
-    flex: 1;
-    max-width: 800px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-    width: 100%;
+.max-w-lg {
+    max-width: 700px;
 }
 
-.quiz-container, .admin-container {
-    background: var(--bg-card);
-    padding: 2rem;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
-    transition: transform var(--transition-norm);
-}
-
-/* Utility Classes */
-.hidden {
-    display: none !important;
-}
-
-.active {
-    display: block;
-    animation: fadeIn 0.5s forwards;
-}
-
-/* Buttons */
-button {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    font-weight: 600;
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
-}
-
-button:hover:not(:disabled) {
-    background-color: var(--primary-hover);
-    transform: translateY(-2px);
-}
-
-button:disabled {
-    background-color: #93c5fd;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.danger-btn {
-    background-color: var(--wrong-color);
-}
-.danger-btn:hover {
-    background-color: #dc2626;
-}
-
-/* Quiz specific elements */
-.quiz-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.progress-bar-container {
-    width: 100%;
-    height: 8px;
-    background-color: var(--secondary-color);
-    border-radius: 4px;
-    margin-bottom: 1rem;
-    overflow: hidden;
-}
-
-#progress-bar {
-    height: 100%;
-    background-color: var(--primary-color);
-    width: 0%;
-    transition: width 0.4s ease;
-}
-
-.timer {
-    font-weight: bold;
-    color: var(--wrong-color);
-    font-size: 1.1rem;
-}
-
-.question-section {
-    margin-bottom: 1.5rem;
-}
-
-.options-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-}
-
+/* Quiz Button Options specific styles */
 .option-btn {
-    background-color: var(--secondary-color);
-    color: var(--text-main);
     text-align: left;
-    border: 2px solid transparent;
-    transition: all var(--transition-fast);
+    transition: all 0.2s ease-in-out;
+    background-color: var(--bs-body-tertiary);
+    color: var(--bs-body-color);
 }
 
 .option-btn:hover:not(:disabled) {
-    background-color: #e5e7eb;
-    border-color: #d1d5db;
-    transform: translateX(5px);
+    background-color: var(--bs-secondary-bg);
+    transform: translateX(4px);
+    border-color: var(--bs-primary) !important;
 }
 
 .option-btn.selected {
-    background-color: #dbeafe;
-    border-color: var(--primary-color);
-    /* Adding a subtle pulse animation on select */
+    background-color: rgba(13, 110, 253, 0.15) !important;
+    border-color: var(--bs-primary) !important;
     animation: pulseSelect 0.3s;
 }
 
 .option-btn.correct {
-    background-color: #d1fae5;
-    border-color: var(--correct-color);
-    color: #065f46;
+    background-color: rgba(25, 135, 84, 0.15) !important;
+    border-color: var(--bs-success) !important;
+    color: #75b798 !important;
+    /* Bootstrap success lighter color */
 }
 
 .option-btn.wrong {
-    background-color: #fee2e2;
-    border-color: var(--wrong-color);
-    color: #991b1b;
+    background-color: rgba(220, 53, 69, 0.15) !important;
+    border-color: var(--bs-danger) !important;
+    color: #ea868f !important;
+    /* Bootstrap danger lighter color */
 }
 
-.action-section {
-    text-align: right;
+/* Progress bar smooth transition */
+.progress-transition {
+    transition: width 0.4s ease-in-out;
 }
 
-/* Feedback Section */
-#feedback-section {
-    margin-top: 1.5rem;
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    font-weight: bold;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.feedback-hidden {
-    opacity: 0;
-    height: 0;
-    overflow: hidden;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-.feedback-visible {
-    opacity: 1;
-    animation: slideUp 0.4s ease forwards;
-}
-
+/* Feedback section colors */
 .feedback-correct {
-    background-color: #d1fae5;
-    color: #065f46;
-    border: 1px solid var(--correct-color);
+    background-color: rgba(25, 135, 84, 0.2);
+    color: #75b798;
+    border-top-color: var(--bs-success) !important;
 }
 
 .feedback-wrong {
-    background-color: #fee2e2;
-    color: #991b1b;
-    border: 1px solid var(--wrong-color);
-}
-
-/* Score Card */
-.score-card {
-    background-color: var(--secondary-color);
-    padding: 2rem;
-    border-radius: var(--radius-md);
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.score-card p {
-    font-size: 1.5rem;
-    font-weight: bold;
-}
-
-.result-message {
-    font-size: 1.25rem;
-    color: var(--primary-color);
-    margin-top: 0.5rem;
-}
-
-.result-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-}
-
-/* Admin Specific */
-.form-section {
-    background-color: var(--secondary-color);
-    padding: 1.5rem;
-    border-radius: var(--radius-md);
-    margin-bottom: 2rem;
-}
-
-.form-group {
-    margin-bottom: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.form-group label {
-    font-weight: 600;
-}
-
-input[type="text"], input[type="number"], textarea {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    font-family: inherit;
-    transition: border-color var(--transition-fast);
-}
-
-input:focus, textarea:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-}
-
-textarea {
-    resize: vertical;
-    min-height: 80px;
-}
-
-.options-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-}
-
-.questions-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.question-item {
-    background: white;
-    border: 1px solid var(--border-color);
-    padding: 1rem;
-    border-radius: var(--radius-md);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition-fast);
-}
-
-.question-item:hover {
-    box-shadow: var(--shadow-md);
-}
-
-.question-item-content {
-    flex: 1;
-}
-
-.question-item-actions {
-    display: flex;
-    gap: 0.5rem;
-}
-
-/* Footer */
-footer {
-    text-align: center;
-    padding: 1.5rem;
-    color: var(--text-light);
-    font-size: 0.875rem;
-    margin-top: auto;
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #ea868f;
+    border-top-color: var(--bs-danger) !important;
 }
 
 /* Animations */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.active-screen {
+    animation: fadeIn 0.4s ease-out forwards;
 }
 
 @keyframes pulseSelect {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.02); }
-    100% { transform: scale(1); }
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }
 
-/* Responsive */
-@media (max-width: 600px) {
-    .options-grid {
-        grid-template-columns: 1fr;
-    }
-    .question-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-    .question-item-actions {
-        width: 100%;
-        justify-content: flex-end;
-    }
-    .result-actions {
-        flex-direction: column;
-    }
+.transition-fade {
+    transition: opacity 0.3s ease-in-out;
 }

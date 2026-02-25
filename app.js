@@ -23,7 +23,8 @@ const maxScoreSpan = document.getElementById('max-score');
 const resultMessage = document.getElementById('result-message');
 
 // State
-let questions = [];
+let allQuestions = [];
+let currentQuizQuestions = [];
 let currentIndex = 0;
 let score = 0;
 let timerMode = 15; // 15 seconds per question
@@ -58,11 +59,11 @@ function loadQuestions() {
 
     const stored = localStorage.getItem('mait_quiz_questions');
     if (stored) {
-        questions = JSON.parse(stored);
-        if (questions.length === 0) questions = defaultMAITQuestions;
+        allQuestions = JSON.parse(stored);
+        if (allQuestions.length === 0) allQuestions = defaultMAITQuestions;
     } else {
-        questions = [...defaultMAITQuestions];
-        localStorage.setItem('mait_quiz_questions', JSON.stringify(questions));
+        allQuestions = [...defaultMAITQuestions];
+        localStorage.setItem('mait_quiz_questions', JSON.stringify(allQuestions));
     }
 }
 
@@ -77,32 +78,36 @@ function shuffle(array) {
     return array;
 }
 
-// Start Quiz
+// Start Quiz logic
 function startQuiz() {
-    if (questions.length === 0) {
+    if (allQuestions.length === 0) {
         alert("No questions available! Please add via Admin Dashboard.");
         return;
     }
 
-    // Randomize Questions
-    shuffle(questions);
+    // Copy the pool to avoid mutating it globally
+    currentQuizQuestions = [...allQuestions];
 
-    // Keep max 10 for a single quiz run if pool is large
-    if (questions.length > 10) {
-        questions = questions.slice(0, 10);
+    // Randomize Questions
+    shuffle(currentQuizQuestions);
+
+    // Limits max questions to 10
+    if (currentQuizQuestions.length > 10) {
+        currentQuizQuestions = currentQuizQuestions.slice(0, 10);
     }
 
     currentIndex = 0;
     score = 0;
 
-    totalNumSpan.textContent = questions.length;
-    maxScoreSpan.textContent = questions.length;
+    totalNumSpan.textContent = currentQuizQuestions.length;
+    maxScoreSpan.textContent = currentQuizQuestions.length;
 
-    startScreen.classList.remove('active');
-    startScreen.classList.add('hidden');
+    // UI Change
+    startScreen.classList.remove('active-screen');
+    startScreen.classList.add('d-none');
 
-    quizScreen.classList.remove('hidden');
-    quizScreen.classList.add('active');
+    quizScreen.classList.remove('d-none');
+    quizScreen.classList.add('active-screen');
 
     loadQuestion();
 }
@@ -116,13 +121,14 @@ function loadQuestion() {
 
     hideFeedback();
 
-    const q = questions[currentIndex];
+    const q = currentQuizQuestions[currentIndex];
     currentNumSpan.textContent = currentIndex + 1;
     questionText.textContent = q.questionText;
 
     // Update Progress
-    const progressPerc = (currentIndex / questions.length) * 100;
+    const progressPerc = (currentIndex / currentQuizQuestions.length) * 100;
     progressBar.style.width = \`\${progressPerc}%\`;
+    progressBar.setAttribute("aria-valuenow", progressPerc);
     
     // Clear old options
     optionsContainer.innerHTML = '';
@@ -130,7 +136,8 @@ function loadQuestion() {
     // Render new options
     q.options.forEach((optText, i) => {
         const btn = document.createElement('button');
-        btn.className = 'option-btn';
+        // Setting up flat option styling with Bootstrap utility classes
+        btn.className = 'option-btn btn btn-outline-secondary rounded-0 border-2 text-start p-3 fw-bold';
         btn.textContent = optText;
         btn.setAttribute('role', 'radio');
         btn.setAttribute('aria-checked', 'false');
@@ -158,7 +165,6 @@ function selectOption(index, btnElem) {
     
     selectedOptionIndex = index;
     
-    // Visual reset
     const allBtns = optionsContainer.querySelectorAll('.option-btn');
     allBtns.forEach(b => {
         b.classList.remove('selected');
@@ -196,12 +202,13 @@ function handleTimeUp() {
     submitBtn.disabled = false; // allow to proceed to next
     
     // Reveal correct answer
-    const q = questions[currentIndex];
+    const q = currentQuizQuestions[currentIndex];
     const correctIdx = q.answer - 1;
     
     const allBtns = optionsContainer.querySelectorAll('.option-btn');
     allBtns.forEach((btn, i) => {
         btn.disabled = true; // freeze clicks
+        btn.classList.remove('btn-outline-secondary');
         if (i === correctIdx) {
             btn.classList.add('correct');
         }
@@ -214,7 +221,6 @@ function handleTimeUp() {
 // Answer Submit
 function handleAnswerSubmit() {
     if (isAnswerSubmitted) {
-        // Button acts as "Next Question"
         nextQuestion();
         return;
     }
@@ -222,13 +228,14 @@ function handleAnswerSubmit() {
     clearInterval(currentTimer);
     isAnswerSubmitted = true;
     
-    const q = questions[currentIndex];
+    const q = currentQuizQuestions[currentIndex];
     const correctIdx = q.answer - 1;
     const isCorrect = (selectedOptionIndex === correctIdx);
     
     const allBtns = optionsContainer.querySelectorAll('.option-btn');
     allBtns.forEach((btn, i) => {
         btn.disabled = true;
+        btn.classList.remove('btn-outline-secondary');
         
         if (i === correctIdx) {
             btn.classList.add('correct');
@@ -240,10 +247,8 @@ function handleAnswerSubmit() {
     if (isCorrect) {
         score++;
         showFeedback(true, "Correct! Well done.");
-        // Optional JS confetti or sound logic could go here
     } else {
-        const explText = "Incorrect! The right answer was " + q.options[correctIdx] + ".";
-        showFeedback(false, explText);
+        showFeedback(false, "Incorrect! The right answer was " + q.options[correctIdx] + ".");
     }
     
     prepareNextStep();
@@ -252,17 +257,27 @@ function handleAnswerSubmit() {
 // Display Feedback Box
 function showFeedback(isCorrect, text) {
     feedbackText.textContent = text;
-    feedbackSection.className = 'feedback-visible ' + (isCorrect ? 'feedback-correct' : 'feedback-wrong');
+    // Remove d-none to display, assign proper colors
+    feedbackSection.classList.remove('d-none');
+    
+    if(isCorrect) {
+        feedbackSection.classList.remove('feedback-wrong');
+        feedbackSection.classList.add('feedback-correct');
+    } else {
+        feedbackSection.classList.remove('feedback-correct');
+        feedbackSection.classList.add('feedback-wrong');
+    }
 }
 
 function hideFeedback() {
-    feedbackSection.className = 'feedback-hidden';
+    feedbackSection.classList.add('d-none');
+    feedbackSection.classList.remove('feedback-correct', 'feedback-wrong');
 }
 
-// Prepare next step (Change button to Next)
+// Prepare next step
 function prepareNextStep() {
-    if (currentIndex < questions.length - 1) {
-        submitBtn.textContent = 'Next Question';
+    if (currentIndex < currentQuizQuestions.length - 1) {
+        submitBtn.textContent = 'Next Question →';
     } else {
         submitBtn.textContent = 'See Results';
     }
@@ -270,7 +285,7 @@ function prepareNextStep() {
 
 // Next Question Logic
 function nextQuestion() {
-    if (currentIndex < questions.length - 1) {
+    if (currentIndex < currentQuizQuestions.length - 1) {
         currentIndex++;
         loadQuestion();
     } else {
@@ -280,15 +295,15 @@ function nextQuestion() {
 
 // End Quiz
 function endQuiz() {
-    quizScreen.classList.remove('active');
-    quizScreen.classList.add('hidden');
+    quizScreen.classList.remove('active-screen');
+    quizScreen.classList.add('d-none');
     
-    resultScreen.classList.remove('hidden');
-    resultScreen.classList.add('active');
+    resultScreen.classList.remove('d-none');
+    resultScreen.classList.add('active-screen');
     
     finalScoreSpan.textContent = score;
     
-    const perc = (score / questions.length) * 100;
+    const perc = (score / currentQuizQuestions.length) * 100;
     if (perc === 100) {
         resultMessage.textContent = "Perfect! You're a true MAIT expert.";
     } else if (perc >= 70) {
@@ -302,8 +317,8 @@ function endQuiz() {
 
 // Reset via Retake
 function resetQuiz() {
-    resultScreen.classList.remove('active');
-    resultScreen.classList.add('hidden');
+    resultScreen.classList.remove('active-screen');
+    resultScreen.classList.add('d-none');
     startQuiz(); // Reloads new shuffled batch and starts
 }
 
@@ -313,31 +328,31 @@ function shareResult() {
     shareBtn.textContent = "Processing...";
     shareBtn.disabled = true;
     
-    // html2canvas is in index.html head
     if (typeof html2canvas === 'function') {
-        html2canvas(card).then(canvas => {
+        html2canvas(card, {
+            backgroundColor: '#212529', // forcing dark background so output resolves cleanly
+        }).then(canvas => {
             const imgData = canvas.toDataURL("image/png");
             
-            // Try to trigger download
             const link = document.createElement('a');
             link.download = 'MAIT_Quiz_Result.png';
             link.href = imgData;
             link.click();
             
-            shareBtn.textContent = "Downloaded!";
+            shareBtn.textContent = "DOWNLOADED!";
             setTimeout(() => {
-                shareBtn.textContent = "Download Screenshot";
+                shareBtn.textContent = "DOWNLOAD SCREENSHOT";
                 shareBtn.disabled = false;
             }, 3000);
         }).catch(err => {
             console.error("Screenshot failed:", err);
             alert("Failed to capture screenshot.");
-            shareBtn.textContent = "Download Screenshot";
+            shareBtn.textContent = "DOWNLOAD SCREENSHOT";
             shareBtn.disabled = false;
         });
     } else {
         alert("Screenshot utility not loaded.");
-        shareBtn.textContent = "Download Screenshot";
+        shareBtn.textContent = "DOWNLOAD SCREENSHOT";
         shareBtn.disabled = false;
     }
 }
