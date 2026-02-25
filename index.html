@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAIT History & Courses Quiz</title>
+    <meta name="description" content="Test your knowledge about Maharaja Agrasen Institute of Technology.">
+    <link rel="stylesheet" href="styles.css">
+    <!-- html2canvas for screenshot functionality -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>MAIT Quiz Challenge</h1>
+        <nav>
+            <a href="admin.html" aria-label="Go to Admin Dashboard">Admin Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="quiz-container" id="quiz-container" aria-live="polite">
+        <!-- Start Screen -->
+        <section id="start-screen" class="active">
+            <h2>Welcome to the MAIT Quiz!</h2>
+            <p>Test your knowledge about MAIT's history and courses. You will have a time limit for each question.</p>
+            <button id="start-btn" aria-label="Start Quiz">Start Quiz</button>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hidden">
+            <div class="quiz-header">
+                <div class="progress-bar-container" aria-label="Quiz Progress">
+                    <div id="progress-bar"></div>
+                </div>
+                <div class="timer" aria-label="Time Remaining">Time: <span id="time-left">15</span>s</div>
+                <div class="question-tracker">Question <span id="current-question-num">1</span> of <span id="total-questions-num">10</span></div>
+            </div>
+
+            <div class="question-section">
+                <h2 id="question-text" aria-live="assertive">Question text goes here?</h2>
+            </div>
+            
+            <div class="options-section" id="options-container" role="radiogroup" aria-label="Quiz Options">
+                <!-- Options injected via JS -->
+            </div>
+
+            <div class="action-section">
+                <button id="submit-btn" disabled aria-label="Submit Answer">Submit Answer</button>
+            </div>
+
+            <div id="feedback-section" class="feedback-hidden" aria-live="assertive">
+                <p id="feedback-text"></p>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="hidden">
+            <h2>Quiz Completed!</h2>
+            <div class="score-card">
+                <p>Your Score: <span id="final-score">0</span> / <span id="max-score">10</span></p>
+                <div class="result-message" id="result-message">Great job!</div>
+            </div>
+            <div class="result-actions">
+                <button id="retake-btn" aria-label="Retake Quiz">Retake Quiz</button>
+                <button id="share-btn" aria-label="Download Screenshot">Download Screenshot</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Akshit Mehta - Web Technologies Assignment</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

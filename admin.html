@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAIT Quiz - Admin Dashboard</title>
+    <meta name="description" content="Admin Dashboard for MAIT Quiz">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Quiz Admin Dashboard</h1>
+        <nav>
+            <a href="index.html" aria-label="Go to Quiz">Back to Quiz</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+        <section class="admin-action-section">
+            <button id="reset-default-btn" class="danger-btn">Reset to Default Questions</button>
+        </section>
+
+        <section class="form-section">
+            <h2 id="form-title">Add New Question</h2>
+            <form id="question-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="question">Question Text:</label>
+                    <textarea id="question" required aria-required="true"></textarea>
+                </div>
+
+                <div class="options-grid">
+                    <div class="form-group">
+                        <label for="option1">Option 1:</label>
+                        <input type="text" id="option1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="option2">Option 2:</label>
+                        <input type="text" id="option2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="option3">Option 3:</label>
+                        <input type="text" id="option3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="option4">Option 4:</label>
+                        <input type="text" id="option4" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="correctAnswer">Correct Option Number (1-4):</label>
+                    <input type="number" id="correctAnswer" min="1" max="4" required>
+                </div>
+
+                <button type="submit" id="save-btn">Save Question</button>
+                <button type="button" id="cancel-btn" class="hidden">Cancel Edit</button>
+            </form>
+        </section>
+
+        <section class="questions-list-section">
+            <h2>Current Questions (<span id="q-count">0</span>)</h2>
+            <div id="questions-list" class="questions-list">
+                <!-- Questions injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Akshit Mehta - Web Technologies Assignment</p>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
